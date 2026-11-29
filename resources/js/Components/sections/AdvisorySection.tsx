@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
+import { whenBooted } from '../../lib/bootLoader';
 import { gsap, ScrollTrigger } from '../../lib/gsap';
 import { AdvisoryCircuit } from '../circuit/AdvisoryCircuit';
 import { HeroSwitch } from '../circuit/HeroSwitch';
@@ -108,6 +109,8 @@ function useStatStack(sectionRef: React.RefObject<HTMLElement | null>) {
 }
 
 // Load-in for the hero: header first, then switch, heading, copy and button.
+// It waits for the loading screen to clear. The switch only fades (it doesn't
+// rise) so the loading screen's wire meets it where it will stay.
 function useIntroEntrance(topRef: React.RefObject<HTMLElement | null>) {
     const prefersReducedMotion = usePrefersReducedMotion();
 
@@ -118,18 +121,25 @@ function useIntroEntrance(topRef: React.RefObject<HTMLElement | null>) {
             return;
         }
 
+        let timeline: gsap.core.Timeline | undefined;
         const ctx = gsap.context(() => {
-            gsap.timeline({ defaults: { ease: 'power3.out' } })
+            timeline = gsap
+                .timeline({ paused: true, defaults: { ease: 'power3.out' } })
                 .from('.hdr', { autoAlpha: 0, y: -12, duration: 0.7 }, 0.1)
+                .from('.hero-switch', { autoAlpha: 0, duration: 0.6 }, 0.2)
                 .from(
-                    '.advisory__intro > :not(.advisory__illustration)',
+                    '.advisory__intro > :not(.advisory__illustration):not(.hero-switch)',
                     { autoAlpha: 0, y: 32, duration: 0.9, stagger: 0.1 },
-                    0.2,
+                    0.25,
                 )
                 .from('.advisory__illustration-img', { autoAlpha: 0, duration: 1.4 }, 0.1);
         }, top);
+        const cancel = whenBooted(() => timeline?.play());
 
-        return () => ctx.revert();
+        return () => {
+            cancel();
+            ctx.revert();
+        };
     }, [prefersReducedMotion, topRef]);
 }
 

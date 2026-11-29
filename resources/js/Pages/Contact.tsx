@@ -4,6 +4,7 @@ import { SectionCircuit, type Layout } from '../Components/circuit/SectionCircui
 import { GATEWAY_GROUPS, GatewayLights } from '../Components/sections/GatewayLights';
 import { BUILD_GOALS } from '../data/buildGoals';
 import { PAINS } from '../data/pains';
+import { whenBooted } from '../lib/bootLoader';
 import { SITE } from '../data/site';
 import { MarketingLayout } from '../Layouts/MarketingLayout';
 import type { SharedPageProps } from '../types';
@@ -25,7 +26,26 @@ function messageFromHomePage() {
         parts.push(`I want to:\n${goals.map((goal) => `- ${goal.label}`).join('\n')}`);
     }
 
+    const offer = FORWARD_OFFERS[params.get('offer') ?? ''];
+
+    if (offer) {
+        parts.push(`I was at FlipSwitch Forward and I'd like ${offer}.`);
+    }
+
     return parts.length ? `${parts.join('\n\n')}\n\n` : '';
+}
+
+// Offers from the FlipSwitch Forward notes arrive as ?offer=id.
+const FORWARD_OFFERS: Record<string, string> = {
+    audit: 'to book the free 45-minute AI business audit',
+    automation: 'to start my first automation project, with the 20% Forward discount',
+    cardglance: 'the CardGlance offer (50 free business card scans)',
+};
+
+function sourceFromUrl() {
+    const offer = new URLSearchParams(window.location.search).get('offer');
+
+    return offer && offer in FORWARD_OFFERS ? `forward-${offer}` : 'website';
 }
 
 const NEXT_STEPS = [
@@ -69,13 +89,20 @@ export default function Contact() {
         email: '',
         company: '',
         message: messageFromHomePage(),
-        source: 'website',
+        source: sourceFromUrl(),
     });
 
+    // The "Let's talk" switch flips on once the loading screen's wire reaches it.
     useEffect(() => {
-        const timer = window.setTimeout(() => setSwitchedOn(true), 500);
+        let timer = 0;
+        const cancel = whenBooted(() => {
+            timer = window.setTimeout(() => setSwitchedOn(true), 250);
+        });
 
-        return () => window.clearTimeout(timer);
+        return () => {
+            cancel();
+            window.clearTimeout(timer);
+        };
     }, []);
 
     const done = {

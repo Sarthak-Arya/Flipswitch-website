@@ -1,7 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { useEffect, useId, useState } from 'react';
 import { SiteHeader } from '../Components/SiteHeader';
-import { AutomationGuide } from '../Components/sections/AutomationGuide';
+import { ForwardNotes } from '../Components/sections/ForwardNotes';
 import { MarketingLayout } from '../Layouts/MarketingLayout';
 import { gsap } from '../lib/gsap';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
@@ -64,8 +64,31 @@ function useForwardMotion(tab: ForwardTab) {
     }, [tab, prefersReducedMotion]);
 }
 
+// /forward?tab=resources opens straight on the workshop notes, so the link can
+// be shared with the room.
+function initialTab(): ForwardTab {
+    if (typeof window === 'undefined') {
+        return 'implementation';
+    }
+
+    return new URLSearchParams(window.location.search).get('tab') === 'resources' ? 'resources' : 'implementation';
+}
+
 export default function Forward() {
-    const [tab, setTab] = useState<ForwardTab>('implementation');
+    const [tab, setTabState] = useState<ForwardTab>(initialTab);
+    const setTab = (next: ForwardTab) => {
+        setTabState(next);
+        const url = new URL(window.location.href);
+
+        if (next === 'resources') {
+            url.searchParams.set('tab', 'resources');
+        } else {
+            url.searchParams.delete('tab');
+        }
+
+        url.hash = '';
+        window.history.replaceState(window.history.state, '', url);
+    };
     const tabsId = useId();
     const implementationId = `${tabsId}-implementation`;
     const resourcesId = `${tabsId}-resources`;
@@ -78,7 +101,7 @@ export default function Forward() {
 
             <div className={`fwd advisory${tab === 'resources' ? ' fwd--resources' : ''}`}>
                 {tab === 'implementation' ? (
-                    <a href="/contact" className="fwd__banner">
+                    <a href="/book?topic=audit&from=forward-banner" className="fwd__banner">
                         Free 45-min AI Business Audit + 20% off your first automation.{' '}
                         <span>Claim it</span>
                     </a>
@@ -131,7 +154,7 @@ export default function Forward() {
                             </p>
 
                             <div className="fwd__hero-actions" role="group" aria-label="Primary actions">
-                                <Link href="/contact" className="fwd__btn fwd__btn--primary">
+                                <Link href="/book?topic=audit&from=forward" className="fwd__btn fwd__btn--primary">
                                     Book Free Audit
                                 </Link>
                                 <a href="#card-glance" className="fwd__btn fwd__btn--ghost">
@@ -166,7 +189,7 @@ export default function Forward() {
                                                 </span>
                                                 <span className="fwd__price-note">45-minute session</span>
                                             </div>
-                                            <Link href="/contact" className="fwd__btn fwd__btn--on-dark">
+                                            <Link href="/book?topic=audit&from=forward" className="fwd__btn fwd__btn--on-dark">
                                                 Book my free audit
                                             </Link>
                                         </div>
@@ -213,7 +236,7 @@ export default function Forward() {
                         <section className="fwd__close">
                             <h2 className="fwd__close-title">One Flip Can Switch Everything.</h2>
                             <p className="fwd__close-copy">Start with a conversation about your business.</p>
-                            <Link href="/contact" className="fwd__btn fwd__btn--primary">
+                            <Link href="/book?topic=audit&from=forward" className="fwd__btn fwd__btn--primary">
                                 Book Free Audit
                             </Link>
                         </section>
@@ -225,7 +248,7 @@ export default function Forward() {
                         aria-labelledby={`${tabsId}-tab-resources`}
                         className="fwd__resources-panel"
                     >
-                        <AutomationGuide embedded />
+                        <ForwardNotes />
                     </div>
                 )}
             </div>

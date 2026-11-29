@@ -163,7 +163,7 @@ function HeaderBar({ onMenu, compact = false, tabbable = true }: HeaderBarProps)
             </nav>
 
             <div className="hdr__actions">
-                <Link href="/contact" className="hdr__cta" tabIndex={tabIndex}>
+                <Link href="/book?from=header" className="hdr__cta" tabIndex={tabIndex}>
                     <span className="hdr__cta-switch" aria-hidden="true">
                         <span />
                     </span>
@@ -262,7 +262,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             </nav>
 
             <div className="hdr-menu__foot">
-                <Link href="/contact" className="hdr-menu__cta" tabIndex={open ? undefined : -1}>
+                <Link href="/book?from=menu" className="hdr-menu__cta" tabIndex={open ? undefined : -1}>
                     Book a call <span aria-hidden="true">→</span>
                 </Link>
                 <Link href="/forward" className="hdr-menu__forward" tabIndex={open ? undefined : -1}>
