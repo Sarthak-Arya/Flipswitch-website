@@ -430,14 +430,23 @@ export function AutomationGuide({ embedded = false }: AutomationGuideProps) {
             </section>
 
             <section id="workshop" className="guide__section">
-                <GuideHead tag="WORKSHOP" title="Resources for the room." lead="Not published yet." />
+                <GuideHead
+                    tag="WORKSHOP"
+                    title="Resources for the room."
+                    lead={
+                        <>
+                            The notes from FlipSwitch Forward, Session 01, are published:{' '}
+                            <Link href="/forward?tab=resources">read the workshop notes</Link>.
+                        </>
+                    }
+                />
                 <GuideCards
                     start={GAINS.length + LOOPS.length + SEQUENCE.length + TOOLS.length}
                     onHot={setHot}
                     items={[
                         {
-                            title: 'Coming next',
-                            text: 'FlipSwitch Forward workshop documents. Guides for running this work inside a company will be added here. This section is intentionally empty until those documents are ready.',
+                            title: 'Session 01 · F.L.O.W.',
+                            text: 'Focus, Learn, Organise, Work: the four steps from using AI to running on AI, with the tools and the prompts you can copy today.',
                         },
                     ]}
                 />
@@ -453,7 +462,7 @@ export function AutomationGuide({ embedded = false }: AutomationGuideProps) {
                     with a person.
                 </p>
                 <Link
-                    href="/contact"
+                    href="/book?from=ai-automation"
                     className="advisory__btn advisory__btn--cta guide__end"
                     onMouseEnter={() => setHot(taps - 1)}
                     onMouseLeave={() => setHot(null)}

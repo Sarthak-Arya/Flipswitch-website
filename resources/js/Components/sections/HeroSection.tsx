@@ -90,7 +90,7 @@ export function HeroSection() {
 
                 <div className="hero__message">
                     <div className="hero__headline-col">
-                        <Link href="/contact" className="hero__eyebrow">
+                        <Link href="/book?from=hero" className="hero__eyebrow">
                             ↘ Start with a discovery call
                         </Link>
                         <h1 id="home-hero-title" ref={headlineRef} className="hero__display-word">

@@ -41,7 +41,7 @@ export function FinalCta() {
                 One 45-minute call with a partner. You'll leave knowing where AI can give your team
                 hours back, and what to switch on first.
             </p>
-            <Link href="/contact" className="advisory__btn advisory__btn--cta final__btn">
+            <Link href="/book?from=final-cta" className="advisory__btn advisory__btn--cta final__btn">
                 Book your call <span aria-hidden="true">→</span>
             </Link>
             <p className="final__note">45 minutes · One partner · A clear next step</p>

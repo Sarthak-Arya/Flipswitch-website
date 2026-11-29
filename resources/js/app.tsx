@@ -3,10 +3,13 @@ import '../css/app.css';
 import { createInertiaApp } from '@inertiajs/react';
 import { createRoot } from 'react-dom/client';
 import type { ComponentType } from 'react';
+import { runBootLoader } from './lib/bootLoader';
 
 type PageModule = {
     default: ComponentType<Record<string, unknown>>;
 };
+
+runBootLoader();
 
 const pages = import.meta.glob<PageModule>('./Pages/**/*.tsx');
 

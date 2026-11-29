@@ -136,8 +136,8 @@ export function FlipComparison() {
 
             <p className="flip__next">
                 Not sure where to start?{' '}
-                <Link href="/contact">
-                    Book a 30-minute workflow review <span aria-hidden="true">→</span>
+                <Link href="/book?topic=workflow&from=comparison">
+                    Book a workflow review <span aria-hidden="true">→</span>
                 </Link>
             </p>
         </section>
