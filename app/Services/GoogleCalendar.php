@@ -45,11 +45,12 @@ class GoogleCalendar
         return config('booking.google.redirect_uri') ?: route('filament.admin.google.callback');
     }
 
-    public function authorizationUrl(string $state): string
+    /** $redirectUri overrides the admin callback, for connecting from the terminal. */
+    public function authorizationUrl(string $state, ?string $redirectUri = null): string
     {
         return self::AUTH_URL.'?'.http_build_query([
             'client_id' => config('booking.google.client_id'),
-            'redirect_uri' => $this->redirectUri(),
+            'redirect_uri' => $redirectUri ?? $this->redirectUri(),
             'response_type' => 'code',
             'scope' => implode(' ', self::SCOPES),
             // offline + consent: Google hands back a refresh token every time.
@@ -60,13 +61,13 @@ class GoogleCalendar
     }
 
     /** Swap the code from Google's redirect for a refresh token, and keep it. */
-    public function connect(string $code): GoogleCalendarConnection
+    public function connect(string $code, ?string $redirectUri = null): GoogleCalendarConnection
     {
         $response = Http::asForm()->post(self::TOKEN_URL, [
             'code' => $code,
             'client_id' => config('booking.google.client_id'),
             'client_secret' => config('booking.google.client_secret'),
-            'redirect_uri' => $this->redirectUri(),
+            'redirect_uri' => $redirectUri ?? $this->redirectUri(),
             'grant_type' => 'authorization_code',
         ])->throw()->json();
 
