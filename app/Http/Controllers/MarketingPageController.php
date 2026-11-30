@@ -70,6 +70,16 @@ class MarketingPageController extends Controller
         return Inertia::render('Forward');
     }
 
+    public function privacy(): Response
+    {
+        return Inertia::render('Legal/Privacy');
+    }
+
+    public function terms(): Response
+    {
+        return Inertia::render('Legal/Terms');
+    }
+
     private function serviceCatalog(): array
     {
         return [

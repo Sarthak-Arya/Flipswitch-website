@@ -1,4 +1,4 @@
-import { Head, useForm, usePage } from '@inertiajs/react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { SectionCircuit, type Layout } from '../Components/circuit/SectionCircuit';
 import { GATEWAY_GROUPS, GatewayLights } from '../Components/sections/GatewayLights';
@@ -268,7 +268,9 @@ export default function Contact() {
                                     >
                                         {processing ? 'Sending…' : 'Send it through'} <span aria-hidden="true">→</span>
                                     </button>
-                                    <p className="contact__note">We'll only use these details to reply to you.</p>
+                                    <p className="contact__note">
+                                        We'll only use these details to reply to you. See our <Link href="/privacy">Privacy Policy</Link>.
+                                    </p>
                                 </form>
                             )}
                         </div>
