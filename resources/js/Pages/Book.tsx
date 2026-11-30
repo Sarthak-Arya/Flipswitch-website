@@ -407,7 +407,10 @@ export default function Book({ booking, confirmed }: BookProps) {
                                 {form.processing ? 'Booking…' : `Confirm ${timeLabel(form.data.starts_at, zone)} booking`}
                                 <span aria-hidden="true">→</span>
                             </button>
-                            <p className="book__fine">You’ll get an email and a calendar invite straight away. Reply to it to change the time.</p>
+                            <p className="book__fine">
+                                You’ll get an email and a calendar invite straight away. Reply to it to change the time. By booking you agree to our{' '}
+                                <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy Policy</Link>.
+                            </p>
                         </form>
                     )}
                 </div>

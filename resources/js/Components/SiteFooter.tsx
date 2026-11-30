@@ -228,8 +228,8 @@ export function SiteFooter() {
             <div className="footer__base">
                 <p>© {new Date().getFullYear()} FlipSwitch. All rights reserved.</p>
                 <div className="footer__legal">
-                    <a href="#">Privacy</a>
-                    <a href="#">Terms</a>
+                    <Link href="/privacy">Privacy</Link>
+                    <Link href="/terms">Terms</Link>
                 </div>
                 <button type="button" className="footer__top" onClick={backToTop}>
                     <span className="footer__top-switch" aria-hidden="true">
